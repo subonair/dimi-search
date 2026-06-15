@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dimi Variant 1 — Modern Flat</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    .stage {
+      display: grid;
+      place-items: center;
+      gap: 30px;
+    }
+
+    .dimi-launcher {
+      width: 100px;
+      height: 100px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      filter: drop-shadow(0 18px 30px rgba(2, 132, 199, 0.25));
+      transition: transform 180ms ease;
+    }
+
+    .dimi-launcher:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .dimi-sprite {
+      position: relative;
+      width: 80px;
+      height: 88px;
+    }
+
+    .dimi-sprite span { position: absolute; display: block; box-sizing: border-box; }
+
+    /* Soft ground shadow */
+    .dimi-shadow {
+      left: 14px;
+      bottom: 2px;
+      width: 52px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(2, 44, 74, 0.18);
+      filter: blur(3px);
+    }
+
+    /* Body */
+    .dimi-body {
+      left: 28px;
+      top: 48px;
+      width: 24px;
+      height: 26px;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      border-radius: 12px 12px 9px 9px;
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.25),
+        0 3px 0 rgba(2, 44, 74, 0.12);
+      z-index: 2;
+    }
+
+    /* Head */
+    .dimi-face {
+      left: 12px;
+      top: 18px;
+      width: 56px;
+      height: 44px;
+      background: linear-gradient(180deg, #ffe4c2 0%, #ffcd94 100%);
+      border-radius: 22px;
+      box-shadow:
+        0 8px 18px rgba(2, 44, 74, 0.12),
+        inset 0 -2px 0 rgba(120, 53, 15, 0.08);
+      z-index: 5;
+    }
+
+    /* Ears */
+    .dimi-ear {
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(180deg, #ffcd94 0%, #f5b063 100%);
+      border-radius: 50%;
+      box-shadow: 0 3px 6px rgba(2, 44, 74, 0.1);
+      z-index: 4;
+    }
+
+    .dimi-ear-a { left: 8px; transform: rotate(-20deg); }
+    .dimi-ear-b { right: 8px; transform: rotate(20deg); }
+
+    /* Helmet */
+    .dimi-helmet {
+      left: 8px;
+      top: 6px;
+      width: 64px;
+      height: 32px;
+      background: linear-gradient(180deg, #22d3ee 0%, #06b6d4 60%, #0891b2 100%);
+      border-radius: 32px 32px 0 0;
+      box-shadow:
+        inset 0 3px 0 rgba(255,255,255,0.3),
+        0 4px 8px rgba(2, 44, 74, 0.15);
+      z-index: 8;
+    }
+
+    .dimi-helmet-stripe {
+      left: 10px;
+      top: 20px;
+      width: 60px;
+      height: 6px;
+      background: rgba(8, 51, 68, 0.15);
+      border-radius: 3px;
+      z-index: 9;
+    }
+
+    .dimi-helmet-shine {
+      left: 16px;
+      top: 10px;
+      width: 30px;
+      height: 10px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
+      border-radius: 999px;
+      z-index: 10;
+    }
+
+    /* Eyes */
+    .dimi-eye {
+      top: 34px;
+      width: 12px;
+      height: 13px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow:
+        0 2px 4px rgba(2, 44, 74, 0.12),
+        inset 0 -1px 0 rgba(2, 44, 74, 0.06);
+      z-index: 6;
+    }
+
+    .dimi-eye-a { left: 25px; }
+    .dimi-eye-b { left: 43px; }
+
+    .dimi-pupil {
+      top: 38px;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle at 30% 30%, #334155 0%, #0f172a 100%);
+      border-radius: 50%;
+      z-index: 7;
+      transition: transform 160ms ease;
+    }
+
+    .dimi-pupil-a { left: 28px; }
+    .dimi-pupil-b { left: 46px; }
+
+    .dimi-glint {
+      top: 36px;
+      width: 3px;
+      height: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      z-index: 8;
+    }
+
+    .dimi-glint-a { left: 27px; }
+    .dimi-glint-b { left: 45px; }
+
+    /* Cheeks */
+    .dimi-cheek {
+      top: 46px;
+      width: 10px;
+      height: 6px;
+      background: rgba(251, 113, 133, 0.35);
+      border-radius: 999px;
+      z-index: 6;
+    }
+
+    .dimi-cheek-a { left: 19px; }
+    .dimi-cheek-b { right: 19px; }
+
+    /* Mouth */
+    .dimi-mouth {
+      left: 35px;
+      top: 49px;
+      width: 10px;
+      height: 5px;
+      border: 2px solid #9a3412;
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+      background: transparent;
+      z-index: 6;
+      transition: all 160ms ease;
+    }
+
+    /* Arms */
+    .dimi-arm {
+      top: 56px;
+      width: 10px;
+      height: 18px;
+      background: linear-gradient(180deg, #ffcd94 0%, #f5b063 100%);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 3px 6px rgba(2, 44, 74, 0.1);
+      transform-origin: top center;
+      z-index: 3;
+    }
+
+    .dimi-arm-a { left: 16px; }
+    .dimi-arm-b { right: 16px; }
+
+    /* Legs */
+    .dimi-leg {
+      top: 70px;
+      width: 10px;
+      height: 14px;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      border-radius: 0 0 7px 7px;
+      box-shadow: 0 2px 5px rgba(2, 44, 74, 0.12);
+      transform-origin: top center;
+      z-index: 3;
+    }
+
+    .dimi-leg-a { left: 28px; }
+    .dimi-leg-b { right: 28px; }
+
+    /* Shoes */
+    .dimi-shoe {
+      top: 80px;
+      width: 14px;
+      height: 7px;
+      background: #0f172a;
+      border-radius: 8px 8px 3px 3px;
+      z-index: 4;
+    }
+
+    .dimi-shoe-a { left: 26px; }
+    .dimi-shoe-b { right: 26px; }
+
+    /* Animation */
+    .dimi-sprite[data-mode="run"] {
+      animation: dimi-bob 520ms steps(2) infinite;
+    }
+
+    .dimi-sprite[data-mode="run"] .dimi-arm-a { animation: dimi-arm-left 520ms steps(2) infinite; }
+    .dimi-sprite[data-mode="run"] .dimi-arm-b { animation: dimi-arm-right 520ms steps(2) infinite; }
+    .dimi-sprite[data-mode="run"] .dimi-leg-a { animation: dimi-leg-left 520ms steps(2) infinite; }
+    .dimi-sprite[data-mode="run"] .dimi-leg-b { animation: dimi-leg-right 520ms steps(2) infinite; }
+
+    .dimi-launcher:hover .dimi-pupil-a { transform: translate(1px, -1px); }
+    .dimi-launcher:hover .dimi-pupil-b { transform: translate(-1px, -1px); }
+
+    @keyframes dimi-bob { 50% { transform: translateY(-4px); } }
+    @keyframes dimi-arm-left { 50% { transform: rotate(28deg); } }
+    @keyframes dimi-arm-right { 50% { transform: rotate(-28deg); } }
+    @keyframes dimi-leg-left { 50% { transform: rotate(-24deg); } }
+    @keyframes dimi-leg-right { 50% { transform: rotate(24deg); } }
+
+    .label {
+      color: #0c4a6e;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <button class="dimi-launcher" aria-label="Открыть поиск Dimi">
+      <span class="dimi-sprite" data-mode="run" aria-hidden="true">
+        <span class="dimi-shadow"></span>
+        <span class="dimi-shoe dimi-shoe-a"></span>
+        <span class="dimi-shoe dimi-shoe-b"></span>
+        <span class="dimi-leg dimi-leg-a"></span>
+        <span class="dimi-leg dimi-leg-b"></span>
+        <span class="dimi-arm dimi-arm-a"></span>
+        <span class="dimi-arm dimi-arm-b"></span>
+        <span class="dimi-body"></span>
+        <span class="dimi-face"></span>
+        <span class="dimi-ear dimi-ear-a"></span>
+        <span class="dimi-ear dimi-ear-b"></span>
+        <span class="dimi-helmet"></span>
+        <span class="dimi-helmet-stripe"></span>
+        <span class="dimi-helmet-shine"></span>
+        <span class="dimi-eye dimi-eye-a"></span>
+        <span class="dimi-eye dimi-eye-b"></span>
+        <span class="dimi-pupil dimi-pupil-a"></span>
+        <span class="dimi-pupil dimi-pupil-b"></span>
+        <span class="dimi-glint dimi-glint-a"></span>
+        <span class="dimi-glint dimi-glint-b"></span>
+        <span class="dimi-cheek dimi-cheek-a"></span>
+        <span class="dimi-cheek dimi-cheek-b"></span>
+        <span class="dimi-mouth"></span>
+      </span>
+    </button>
+    <p class="label">Вариант 1 — Modern Flat</p>
+  </div>
+</body>
+</html>

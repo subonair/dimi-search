@@ -2,29 +2,30 @@
 	<button class="dimi-launcher" type="button" aria-expanded="false" aria-controls="dimi-panel">
 		<span class="dimi-sprite" data-mode="idle" aria-hidden="true">
 			<span class="dimi-shadow"></span>
-			<span class="dimi-wave dimi-wave-a"></span>
-			<span class="dimi-wave dimi-wave-b"></span>
+			<span class="dimi-speed dimi-speed-a"></span>
+			<span class="dimi-speed dimi-speed-b"></span>
 			<span class="dimi-bike-wheel dimi-bike-wheel-a"></span>
 			<span class="dimi-bike-wheel dimi-bike-wheel-b"></span>
+			<span class="dimi-shoe dimi-shoe-a"></span>
+			<span class="dimi-shoe dimi-shoe-b"></span>
+			<span class="dimi-leg dimi-leg-a"></span>
+			<span class="dimi-leg dimi-leg-b"></span>
+			<span class="dimi-arm dimi-arm-a"></span>
+			<span class="dimi-arm dimi-arm-b"></span>
 			<span class="dimi-body"></span>
+			<span class="dimi-suit-stripe"></span>
 			<span class="dimi-face"></span>
 			<span class="dimi-ear dimi-ear-a"></span>
 			<span class="dimi-ear dimi-ear-b"></span>
-			<span class="dimi-eye dimi-eye-a"></span>
-			<span class="dimi-eye dimi-eye-b"></span>
-			<span class="dimi-pupil dimi-pupil-a"></span>
-			<span class="dimi-pupil dimi-pupil-b"></span>
-			<span class="dimi-cheek dimi-cheek-a"></span>
-			<span class="dimi-cheek dimi-cheek-b"></span>
-			<span class="dimi-mouth"></span>
-			<span class="dimi-arm dimi-arm-a"></span>
-			<span class="dimi-arm dimi-arm-b"></span>
-			<span class="dimi-leg dimi-leg-a"></span>
-			<span class="dimi-leg dimi-leg-b"></span>
 			<span class="dimi-helmet"></span>
 			<span class="dimi-helmet-stripe"></span>
-			<span class="dimi-lens"></span>
-			<span class="dimi-lens-glint"></span>
+			<span class="dimi-helmet-shine"></span>
+			<span class="dimi-goggle-strap"></span>
+			<span class="dimi-goggle dimi-goggle-a"></span>
+			<span class="dimi-goggle dimi-goggle-b"></span>
+			<span class="dimi-goggle-glint dimi-goggle-glint-a"></span>
+			<span class="dimi-goggle-glint dimi-goggle-glint-b"></span>
+			<span class="dimi-mouth"></span>
 		</span>
 		<span class="sr-only">Открыть поиск Dimi</span>
 	</button>
@@ -269,8 +270,8 @@
 	}
 
 	.dimi-launcher {
-		width: 76px;
-		height: 76px;
+		width: 110px;
+		height: 110px;
 		display: grid;
 		place-items: center;
 		border: 0;
@@ -278,12 +279,20 @@
 		background: transparent;
 		box-shadow: none;
 		cursor: pointer;
-		transition: transform 160ms ease;
+		filter: drop-shadow(0 18px 30px rgba(202, 138, 4, 0.25));
+		transition: transform 180ms ease;
 	}
 
 	.dimi-launcher:hover {
-		transform: translateY(-2px);
-		box-shadow: none;
+		transform: translateY(-4px) scale(1.04);
+	}
+
+	.dimi-sprite {
+		position: relative;
+		width: 80px;
+		height: 88px;
+		overflow: visible;
+		margin-left: -5px;
 	}
 
 	.dimi-panel {
@@ -438,11 +447,10 @@
 	}
 
 	/* === Dimi mascot sprite === */
-	/* === Dimi mascot sprite === */
 	.dimi-sprite {
 		position: relative;
-		width: 54px;
-		height: 60px;
+		width: 80px;
+		height: 88px;
 	}
 
 	.dimi-sprite span {
@@ -452,278 +460,278 @@
 	}
 
 	.dimi-shadow {
-		left: 7px;
-		bottom: 1px;
-		width: 40px;
-		height: 7px;
+		left: 14px;
+		bottom: 2px;
+		width: 52px;
+		height: 10px;
 		border-radius: 999px;
-		background: rgb(17 24 39 / 14%);
-		filter: blur(1px);
+		background: rgba(113, 63, 18, 0.18);
+		filter: blur(3px);
 	}
 
+	/* Body with suit */
 	.dimi-body {
-		left: 16px;
-		top: 30px;
-		width: 22px;
-		height: 24px;
-		border: 3px solid #2f2520;
-		border-radius: 9px 9px 7px 7px;
-		background: #ffe0ad;
+		left: 26px;
+		top: 48px;
+		width: 28px;
+		height: 28px;
+		background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+		border-radius: 14px 14px 10px 10px;
+		box-shadow:
+			inset 0 2px 0 rgba(255,255,255,0.35),
+			0 4px 8px rgba(113, 63, 18, 0.15);
 		z-index: 2;
 	}
 
-	.dimi-face {
-		left: 7px;
-		top: 10px;
-		width: 40px;
-		height: 34px;
-		border: 3px solid #2f2520;
-		border-radius: 15px;
-		background: #ffd89c;
-		z-index: 5;
-		box-shadow: inset 0 -2px 0 rgb(47 37 32 / 8%);
+	.dimi-suit-stripe {
+		left: 36px;
+		top: 52px;
+		width: 8px;
+		height: 20px;
+		background: rgba(255,255,255,0.6);
+		border-radius: 4px;
+		z-index: 3;
 	}
 
+	/* Head */
+	.dimi-face {
+		left: 11px;
+		top: 16px;
+		width: 58px;
+		height: 46px;
+		background: linear-gradient(180deg, #ffedd5 0%, #fdba74 100%);
+		border-radius: 24px;
+		box-shadow:
+			0 8px 18px rgba(113, 63, 18, 0.12),
+			inset 0 -2px 0 rgba(124, 45, 18, 0.08);
+		z-index: 5;
+	}
+
+	/* Ears */
 	.dimi-ear {
-		top: 15px;
-		width: 9px;
+		top: 26px;
+		width: 12px;
 		height: 12px;
-		border: 3px solid #2f2520;
+		background: linear-gradient(180deg, #fdba74 0%, #fb923c 100%);
 		border-radius: 50%;
-		background: #ffd89c;
+		box-shadow: 0 3px 6px rgba(113, 63, 18, 0.1);
 		z-index: 4;
 	}
 
 	.dimi-ear-a {
-		left: 4px;
-		transform: rotate(-15deg);
+		left: 5px;
+		transform: rotate(-18deg);
 	}
 
 	.dimi-ear-b {
-		right: 4px;
-		transform: rotate(15deg);
+		right: 5px;
+		transform: rotate(18deg);
 	}
 
-	.dimi-eye {
-		top: 21px;
-		width: 9px;
-		height: 10px;
-		border-radius: 50%;
-		background: #ffffff;
-		z-index: 6;
+	/* Helmet */
+	.dimi-helmet {
+		left: 6px;
+		top: 2px;
+		width: 68px;
+		height: 28px;
+		background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+		border-radius: 34px 34px 0 0;
 		box-shadow:
-			inset 0 0 0 2px #2f2520,
-			0 1px 0 rgb(47 37 32 / 10%);
-	}
-
-	.dimi-eye-a {
-		left: 15px;
-	}
-
-	.dimi-eye-b {
-		left: 30px;
-	}
-
-	.dimi-pupil {
-		top: 24px;
-		width: 5px;
-		height: 5px;
-		border-radius: 50%;
-		background: #2f2520;
-		z-index: 7;
-		transition: transform 160ms ease;
-	}
-
-	.dimi-pupil-a {
-		left: 17px;
-	}
-
-	.dimi-pupil-b {
-		left: 32px;
-	}
-
-	.dimi-eye-glint {
-		top: 22px;
-		width: 3px;
-		height: 3px;
-		border-radius: 50%;
-		background: #ffffff;
+			inset 0 3px 0 rgba(255,255,255,0.25),
+			0 4px 8px rgba(113, 63, 18, 0.15);
 		z-index: 8;
 	}
 
-	.dimi-eye-glint-a {
-		left: 17px;
-	}
-
-	.dimi-eye-glint-b {
-		left: 32px;
-	}
-
-	.dimi-cheek {
-		top: 29px;
-		width: 8px;
+	.dimi-helmet-stripe {
+		left: 8px;
+		top: 18px;
+		width: 64px;
 		height: 5px;
+		background: rgba(124, 45, 18, 0.2);
+		border-radius: 3px;
+		z-index: 9;
+	}
+
+	.dimi-helmet-shine {
+		left: 14px;
+		top: 7px;
+		width: 34px;
+		height: 9px;
+		background: linear-gradient(90deg, rgba(255,255,255,0.45), rgba(255,255,255,0.05));
 		border-radius: 999px;
-		background: rgb(255 143 123 / 70%);
-		z-index: 6;
+		z-index: 10;
 	}
 
-	.dimi-cheek-a {
-		left: 11px;
+	/* Goggles */
+	.dimi-goggle-strap {
+		left: 8px;
+		top: 30px;
+		width: 64px;
+		height: 6px;
+		background: #1e293b;
+		border-radius: 3px;
+		z-index: 8;
 	}
 
-	.dimi-cheek-b {
-		right: 11px;
+	.dimi-goggle {
+		top: 27px;
+		width: 20px;
+		height: 14px;
+		background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+		border: 2px solid #1e293b;
+		border-radius: 6px 6px 10px 10px;
+		box-shadow:
+			inset 0 2px 0 rgba(255,255,255,0.2),
+			0 2px 4px rgba(0,0,0,0.15);
+		z-index: 9;
 	}
 
-	.dimi-mouth {
-		left: 24px;
-		top: 32px;
+	.dimi-goggle-a {
+		left: 16px;
+	}
+
+	.dimi-goggle-b {
+		left: 44px;
+	}
+
+	.dimi-goggle-glint {
+		top: 29px;
 		width: 7px;
 		height: 3px;
-		border: 2px solid #7c2d12;
-		border-top: 0;
-		border-radius: 0 0 10px 10px;
-		background: transparent;
-		z-index: 6;
-		transition: height 160ms ease, border-radius 160ms ease;
+		background: rgba(255,255,255,0.5);
+		border-radius: 999px;
+		z-index: 10;
 	}
 
-	.dimi-arm {
-		top: 35px;
-		width: 9px;
-		height: 15px;
-		border: 3px solid #2f2520;
+	.dimi-goggle-glint-a {
+		left: 19px;
+	}
+
+	.dimi-goggle-glint-b {
+		left: 47px;
+	}
+
+	/* Mouth */
+	.dimi-mouth {
+		left: 35px;
+		top: 48px;
+		width: 10px;
+		height: 5px;
+		border: 2px solid #9a3412;
 		border-top: 0;
-		border-radius: 0 0 7px 7px;
-		background: #ffd89c;
+		border-radius: 0 0 12px 12px;
+		z-index: 6;
+		transition: all 160ms ease;
+	}
+
+	/* Arms */
+	.dimi-arm {
+		top: 56px;
+		width: 10px;
+		height: 18px;
+		background: linear-gradient(180deg, #fdba74 0%, #fb923c 100%);
+		border-radius: 0 0 10px 10px;
+		box-shadow: 0 3px 6px rgba(113, 63, 18, 0.1);
 		transform-origin: top center;
 		z-index: 3;
 	}
 
 	.dimi-arm-a {
-		left: 6px;
+		left: 14px;
 	}
 
 	.dimi-arm-b {
-		right: 6px;
+		right: 14px;
 	}
 
+	/* Legs */
 	.dimi-leg {
-		top: 50px;
-		width: 9px;
-		height: 11px;
-		border: 3px solid #2f2520;
-		border-top: 0;
-		border-radius: 0 0 5px 5px;
-		background: #ffd89c;
+		top: 72px;
+		width: 10px;
+		height: 13px;
+		background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+		border-radius: 0 0 7px 7px;
+		box-shadow: 0 2px 5px rgba(113, 63, 18, 0.12);
 		transform-origin: top center;
 		z-index: 3;
 	}
 
 	.dimi-leg-a {
-		left: 17px;
+		left: 28px;
 	}
 
 	.dimi-leg-b {
-		right: 17px;
+		right: 28px;
 	}
 
-	.dimi-helmet {
-		left: 5px;
-		top: 5px;
-		width: 44px;
-		height: 20px;
-		border: 3px solid #2f2520;
-		border-bottom: 0;
-		border-radius: 18px 18px 0 0;
-		background: #62c7c8;
-		z-index: 8;
-		box-shadow: inset 0 4px 0 rgb(255 255 255 / 22%);
+	/* Shoes */
+	.dimi-shoe {
+		top: 82px;
+		width: 16px;
+		height: 8px;
+		background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
+		border-radius: 10px 10px 3px 3px;
+		box-shadow: 0 2px 4px rgba(113, 63, 18, 0.15);
+		z-index: 4;
 	}
 
-	.dimi-helmet-stripe {
-		left: 6px;
-		top: 14px;
-		width: 42px;
-		height: 4px;
-		border-radius: 2px;
-		background: #4a9fa0;
-		z-index: 9;
+	.dimi-shoe-a {
+		left: 25px;
 	}
 
-	.dimi-lens {
-		left: 31px;
-		top: 12px;
-		width: 14px;
-		height: 10px;
-		border: 2px solid #2f2520;
-		border-radius: 999px;
-		background: linear-gradient(135deg, #dbeafe 60%, #93c5fd 100%);
-		opacity: 0;
-		z-index: 10;
-		transition: opacity 160ms ease, transform 160ms ease;
+	.dimi-shoe-b {
+		right: 25px;
 	}
 
-	.dimi-lens-glint {
-		left: 34px;
-		top: 14px;
-		width: 4px;
-		height: 3px;
-		border-radius: 999px;
-		background: #ffffff;
-		opacity: 0;
-		z-index: 11;
-		transition: opacity 160ms ease;
-	}
-
+	/* Bike wheels */
 	.dimi-bike-wheel {
 		bottom: 1px;
-		width: 19px;
-		height: 19px;
-		border: 3px solid #2f2520;
+		width: 22px;
+		height: 22px;
+		border: 3px solid #1e293b;
 		border-radius: 999px;
-		background: #ffffff;
+		background: rgba(255,255,255,0.9);
 		opacity: 0;
 		z-index: 1;
 	}
 
 	.dimi-bike-wheel-a {
-		left: 4px;
+		left: 8px;
 	}
 
 	.dimi-bike-wheel-b {
-		right: 4px;
+		right: 8px;
 	}
 
-	.dimi-wave {
-		left: 5px;
-		height: 7px;
-		border: 2px solid #38bdf8;
-		border-top: 0;
-		border-left: 0;
-		border-right: 0;
+	/* Speed lines */
+	.dimi-speed {
+		top: 54px;
+		width: 18px;
+		height: 3px;
+		background: rgba(202, 138, 4, 0.5);
 		border-radius: 999px;
 		opacity: 0;
 		z-index: 1;
 	}
 
-	.dimi-wave-a {
-		bottom: 5px;
-		width: 44px;
+	.dimi-speed-a {
+		left: -6px;
 	}
 
-	.dimi-wave-b {
-		bottom: 11px;
-		width: 32px;
-		left: 13px;
+	.dimi-speed-b {
+		right: -6px;
 	}
 
 	/* === Mascot modes === */
 	.dimi-sprite[data-mode="run"],
-	.dimi-sprite[data-mode="search"],
-	.dimi-sprite[data-mode="happy"] {
-		animation: dimi-bob 520ms steps(2) infinite;
+	.dimi-sprite[data-mode="search"] {
+		animation: dimi-lean 700ms ease-in-out infinite alternate;
+	}
+
+	.dimi-sprite[data-mode="run"] .dimi-speed,
+	.dimi-sprite[data-mode="search"] .dimi-speed {
+		opacity: 1;
+		animation: dimi-speed 600ms linear infinite;
 	}
 
 	.dimi-sprite[data-mode="run"] .dimi-arm-a,
@@ -746,14 +754,12 @@
 		animation: dimi-leg-right 520ms steps(2) infinite;
 	}
 
-	.dimi-sprite[data-mode="bike"] .dimi-bike-wheel,
-	.dimi-sprite[data-mode="bike"] .dimi-lens,
-	.dimi-sprite[data-mode="bike"] .dimi-lens-glint {
+	.dimi-sprite[data-mode="bike"] .dimi-bike-wheel {
 		opacity: 1;
 	}
 
 	.dimi-sprite[data-mode="bike"] .dimi-leg {
-		top: 43px;
+		top: 64px;
 		height: 7px;
 	}
 
@@ -765,80 +771,71 @@
 		animation: dimi-spin 620ms linear infinite;
 	}
 
-	.dimi-sprite[data-mode="swim"] .dimi-wave {
-		opacity: 1;
-		animation: dimi-wave 900ms ease-in-out infinite;
-	}
-
 	.dimi-sprite[data-mode="swim"] .dimi-body,
-	.dimi-sprite[data-mode="swim"] .dimi-leg {
+	.dimi-sprite[data-mode="swim"] .dimi-suit-stripe,
+	.dimi-sprite[data-mode="swim"] .dimi-leg,
+	.dimi-sprite[data-mode="swim"] .dimi-shoe {
 		opacity: 0;
 	}
 
 	.dimi-sprite[data-mode="swim"] .dimi-face,
 	.dimi-sprite[data-mode="swim"] .dimi-helmet,
 	.dimi-sprite[data-mode="swim"] .dimi-helmet-stripe,
+	.dimi-sprite[data-mode="swim"] .dimi-helmet-shine,
 	.dimi-sprite[data-mode="swim"] .dimi-ear,
-	.dimi-sprite[data-mode="swim"] .dimi-eye,
-	.dimi-sprite[data-mode="swim"] .dimi-pupil,
-	.dimi-sprite[data-mode="swim"] .dimi-eye-glint,
-	.dimi-sprite[data-mode="swim"] .dimi-cheek,
+	.dimi-sprite[data-mode="swim"] .dimi-goggle-strap,
+	.dimi-sprite[data-mode="swim"] .dimi-goggle,
+	.dimi-sprite[data-mode="swim"] .dimi-goggle-glint,
 	.dimi-sprite[data-mode="swim"] .dimi-mouth {
-		transform: translateY(10px);
+		transform: translateY(14px);
 	}
 
-	.dimi-sprite[data-mode="search"] .dimi-lens,
-	.dimi-sprite[data-mode="search"] .dimi-lens-glint {
-		opacity: 1;
-		transform: translate(2px, -1px) scale(1.2);
+	.dimi-sprite[data-mode="search"] .dimi-goggle-glint {
+		background: rgba(250, 204, 21, 0.8);
 	}
 
 	.dimi-sprite[data-mode="happy"] .dimi-mouth {
-		width: 9px;
-		height: 6px;
-		border-radius: 0 0 12px 12px;
+		width: 12px;
+		height: 7px;
+		border-radius: 0 0 14px 14px;
 	}
 
-	.dimi-sprite[data-mode="happy"] .dimi-pupil {
-		transform: translateY(-1px);
-	}
-
-	.dimi-launcher:hover .dimi-pupil-a {
+	.dimi-launcher:hover .dimi-goggle-glint-a {
 		transform: translate(1px, -1px);
 	}
 
-	.dimi-launcher:hover .dimi-pupil-b {
+	.dimi-launcher:hover .dimi-goggle-glint-b {
 		transform: translate(-1px, -1px);
 	}
 
 	/* === Animations === */
-	@keyframes dimi-bob {
-		50% {
-			transform: translateY(-3px);
+	@keyframes dimi-lean {
+		to {
+			transform: rotate(4deg) translateY(-3px);
 		}
 	}
 
 	@keyframes dimi-arm-left {
 		50% {
-			transform: rotate(26deg);
+			transform: rotate(28deg);
 		}
 	}
 
 	@keyframes dimi-arm-right {
 		50% {
-			transform: rotate(-26deg);
+			transform: rotate(-28deg);
 		}
 	}
 
 	@keyframes dimi-leg-left {
 		50% {
-			transform: rotate(-22deg);
+			transform: rotate(-24deg);
 		}
 	}
 
 	@keyframes dimi-leg-right {
 		50% {
-			transform: rotate(22deg);
+			transform: rotate(24deg);
 		}
 	}
 
@@ -848,9 +845,19 @@
 		}
 	}
 
-	@keyframes dimi-wave {
-		50% {
-			transform: translateX(5px);
+	@keyframes dimi-speed {
+		0% {
+			transform: translateX(0);
+			opacity: 0;
+		}
+
+		30% {
+			opacity: 1;
+		}
+
+		100% {
+			transform: translateX(-12px);
+			opacity: 0;
 		}
 	}
 
@@ -861,13 +868,17 @@
 		}
 
 		.dimi-launcher {
-			width: 68px;
-			height: 68px;
-			border-radius: 22px;
+			width: 90px;
+			height: 90px;
+		}
+
+		.dimi-sprite {
+			transform: scale(0.82);
+			margin-left: -4px;
 		}
 
 		.dimi-panel {
-			bottom: 80px;
+			bottom: 100px;
 		}
 	}
 
