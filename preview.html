@@ -11,46 +11,7 @@
       background: #f8fafc;
       font-family: Inter, system-ui, sans-serif;
     }
-  </style>
-</head>
-<body>
-  <h1 style="padding: 40px;">Dimi preview — sporty variant</h1>
-  <p style="padding: 0 40px;">The mascot should appear in the bottom-right corner.</p>
 
-  <div class="dimi-search" data-dimi-search>
-    <button class="dimi-launcher" type="button" aria-expanded="false" aria-controls="dimi-panel">
-      <span class="dimi-sprite" data-mode="run" aria-hidden="true">
-        <span class="dimi-shadow"></span>
-        <span class="dimi-speed dimi-speed-a"></span>
-        <span class="dimi-speed dimi-speed-b"></span>
-        <span class="dimi-bike-wheel dimi-bike-wheel-a"></span>
-        <span class="dimi-bike-wheel dimi-bike-wheel-b"></span>
-        <span class="dimi-shoe dimi-shoe-a"></span>
-        <span class="dimi-shoe dimi-shoe-b"></span>
-        <span class="dimi-leg dimi-leg-a"></span>
-        <span class="dimi-leg dimi-leg-b"></span>
-        <span class="dimi-arm dimi-arm-a"></span>
-        <span class="dimi-arm dimi-arm-b"></span>
-        <span class="dimi-body"></span>
-        <span class="dimi-suit-stripe"></span>
-        <span class="dimi-face"></span>
-        <span class="dimi-ear dimi-ear-a"></span>
-        <span class="dimi-ear dimi-ear-b"></span>
-        <span class="dimi-helmet"></span>
-        <span class="dimi-helmet-stripe"></span>
-        <span class="dimi-helmet-shine"></span>
-        <span class="dimi-goggle-strap"></span>
-        <span class="dimi-goggle dimi-goggle-a"></span>
-        <span class="dimi-goggle dimi-goggle-b"></span>
-        <span class="dimi-goggle-glint dimi-goggle-glint-a"></span>
-        <span class="dimi-goggle-glint dimi-goggle-glint-b"></span>
-        <span class="dimi-mouth"></span>
-      </span>
-      <span class="sr-only">Открыть поиск Dimi</span>
-    </button>
-  </div>
-
-  <style>
     .sr-only {
       position: absolute;
       width: 1px;
@@ -72,37 +33,42 @@
     }
 
     .dimi-launcher {
-    	width: 110px;
-    	height: 110px;
-    	display: grid;
-    	place-items: center;
-    	border: 0;
-    	border-radius: 0;
-    	background: transparent;
-    	box-shadow: none;
-    	cursor: pointer;
-    	filter: drop-shadow(0 18px 30px rgba(202, 138, 4, 0.25));
-    	transition: transform 180ms ease;
+      width: 110px;
+      height: 110px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      filter: drop-shadow(0 18px 30px rgba(202, 138, 4, 0.25));
+      transition: transform 180ms ease;
     }
 
     .dimi-launcher:hover {
-    	transform: translateY(-4px) scale(1.04);
+      transform: translateY(-4px) scale(1.04);
     }
 
     .dimi-sprite {
-    	position: relative;
-    	width: 80px;
-    	height: 88px;
-    	overflow: visible;
-    	margin-left: -5px;
+      position: relative;
+      width: 88px;
+      height: 92px;
+      overflow: visible;
+      margin-left: -10px;
+      --dimi-speed: 520ms;
     }
 
-    .dimi-sprite span {
-    	position: absolute;
-    	display: block;
-    	box-sizing: border-box;
+    .dimi-launcher:hover .dimi-sprite {
+      --dimi-speed: 280ms;
     }
 
+    .dimi-sprite span { position: absolute; display: block; box-sizing: border-box; }
+
+    .dimi-shadow {
+      left: 16px;
+      bottom: 1px;
+      width: 48px;
       height: 10px;
       border-radius: 999px;
       background: rgba(113, 63, 18, 0.18);
@@ -110,35 +76,46 @@
     }
 
     .dimi-body {
-      left: 26px;
-      top: 48px;
-      width: 28px;
+      left: 24px;
+      top: 54px;
+      width: 32px;
       height: 28px;
-      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-      border-radius: 14px 14px 10px 10px;
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      border-radius: 12px 12px 8px 8px;
       box-shadow:
-        inset 0 2px 0 rgba(255,255,255,0.35),
-        0 4px 8px rgba(113, 63, 18, 0.15);
+        inset 0 2px 0 rgba(255,255,255,0.4),
+        0 3px 0 rgba(180, 83, 9, 0.1),
+        0 6px 10px rgba(113, 63, 18, 0.12);
       z-index: 2;
     }
 
-    .dimi-suit-stripe {
-      left: 36px;
-      top: 52px;
-      width: 8px;
-      height: 20px;
-      background: rgba(255,255,255,0.6);
+    .dimi-collar {
+      left: 30px;
+      top: 50px;
+      width: 20px;
+      height: 10px;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
       border-radius: 4px;
       z-index: 3;
     }
 
+    .dimi-suit-stripe {
+      left: 36px;
+      top: 58px;
+      width: 8px;
+      height: 20px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 4px;
+      z-index: 4;
+    }
+
     .dimi-face {
       left: 11px;
-      top: 16px;
+      top: 14px;
       width: 58px;
-      height: 46px;
+      height: 44px;
       background: linear-gradient(180deg, #ffedd5 0%, #fdba74 100%);
-      border-radius: 24px;
+      border-radius: 22px 22px 20px 20px;
       box-shadow:
         0 8px 18px rgba(113, 63, 18, 0.12),
         inset 0 -2px 0 rgba(124, 45, 18, 0.08);
@@ -146,7 +123,7 @@
     }
 
     .dimi-ear {
-      top: 26px;
+      top: 22px;
       width: 12px;
       height: 12px;
       background: linear-gradient(180deg, #fdba74 0%, #fb923c 100%);
@@ -160,7 +137,7 @@
 
     .dimi-helmet {
       left: 6px;
-      top: 2px;
+      top: 0;
       width: 68px;
       height: 28px;
       background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
@@ -173,7 +150,7 @@
 
     .dimi-helmet-stripe {
       left: 8px;
-      top: 18px;
+      top: 16px;
       width: 64px;
       height: 5px;
       background: rgba(124, 45, 18, 0.2);
@@ -183,7 +160,7 @@
 
     .dimi-helmet-shine {
       left: 14px;
-      top: 7px;
+      top: 5px;
       width: 34px;
       height: 9px;
       background: linear-gradient(90deg, rgba(255,255,255,0.45), rgba(255,255,255,0.05));
@@ -193,7 +170,7 @@
 
     .dimi-goggle-strap {
       left: 8px;
-      top: 30px;
+      top: 28px;
       width: 64px;
       height: 6px;
       background: #1e293b;
@@ -202,7 +179,7 @@
     }
 
     .dimi-goggle {
-      top: 27px;
+      top: 25px;
       width: 20px;
       height: 14px;
       background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
@@ -218,7 +195,7 @@
     .dimi-goggle-b { left: 44px; }
 
     .dimi-goggle-glint {
-      top: 29px;
+      top: 27px;
       width: 7px;
       height: 3px;
       background: rgba(255,255,255,0.5);
@@ -231,7 +208,7 @@
 
     .dimi-mouth {
       left: 35px;
-      top: 48px;
+      top: 46px;
       width: 10px;
       height: 5px;
       border: 2px solid #9a3412;
@@ -241,8 +218,71 @@
       transition: all 160ms ease;
     }
 
+    .dimi-gel {
+      left: 42px;
+      top: 44px;
+      width: 10px;
+      height: 14px;
+      background: linear-gradient(180deg, #a3e635 0%, #65a30d 100%);
+      border: 1px solid #3f6212;
+      border-radius: 3px;
+      opacity: 0;
+      transform: translateY(6px) scale(0.6);
+      z-index: 11;
+      transition: opacity 160ms ease;
+    }
+
+    .dimi-bottle {
+      left: 10px;
+      top: 48px;
+      width: 10px;
+      height: 18px;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 1px solid #0c4a6e;
+      border-radius: 3px 3px 6px 6px;
+      opacity: 0;
+      transform: translateY(6px) scale(0.6) rotate(-30deg);
+      z-index: 11;
+      transition: opacity 160ms ease;
+    }
+
+    .dimi-bottle::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: -5px;
+      width: 4px;
+      height: 5px;
+      background: #0c4a6e;
+      border-radius: 1px;
+    }
+
+    .dimi-launcher:hover .dimi-sprite[data-mode="run"] .dimi-gel {
+      animation: dimi-eat-gel calc(var(--dimi-speed) * 3) ease-in-out infinite;
+    }
+
+    .dimi-launcher:hover .dimi-sprite[data-mode="idle"] .dimi-bottle,
+    .dimi-launcher:hover .dimi-sprite[data-mode="swim"] .dimi-bottle {
+      animation: dimi-drink calc(var(--dimi-speed) * 3) ease-in-out infinite;
+    }
+
+    @keyframes dimi-eat-gel {
+      0%, 20% { opacity: 0; transform: translateY(6px) scale(0.6); }
+      30% { opacity: 1; transform: translateY(0) scale(1) rotate(-10deg); }
+      50% { transform: translateX(-2px) scale(0.85); }
+      70% { transform: translateX(-2px) scale(0.5); opacity: 1; }
+      80%, 100% { opacity: 0; transform: translateY(-2px) scale(0.2); }
+    }
+
+    @keyframes dimi-drink {
+      0%, 20% { opacity: 0; transform: translateY(6px) scale(0.6) rotate(-30deg); }
+      30% { opacity: 1; transform: translateY(-4px) scale(1) rotate(0deg); }
+      50%, 70% { transform: translateY(-6px) scale(0.95) rotate(5deg); }
+      80%, 100% { opacity: 0; transform: translateY(0) scale(0.6) rotate(-30deg); }
+    }
+
     .dimi-arm {
-      top: 56px;
+      top: 58px;
       width: 10px;
       height: 18px;
       background: linear-gradient(180deg, #fdba74 0%, #fb923c 100%);
@@ -256,11 +296,11 @@
     .dimi-arm-b { right: 14px; }
 
     .dimi-leg {
-      top: 72px;
+      top: 78px;
       width: 10px;
-      height: 13px;
-      background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
-      border-radius: 0 0 7px 7px;
+      height: 10px;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      border-radius: 0 0 5px 5px;
       box-shadow: 0 2px 5px rgba(113, 63, 18, 0.12);
       transform-origin: top center;
       z-index: 3;
@@ -269,10 +309,22 @@
     .dimi-leg-a { left: 28px; }
     .dimi-leg-b { right: 28px; }
 
+    .dimi-sock {
+      top: 86px;
+      width: 10px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 2px;
+      z-index: 4;
+    }
+
+    .dimi-sock-a { left: 28px; }
+    .dimi-sock-b { right: 28px; }
+
     .dimi-shoe {
-      top: 82px;
+      top: 88px;
       width: 16px;
-      height: 8px;
+      height: 9px;
       background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
       border-radius: 10px 10px 3px 3px;
       box-shadow: 0 2px 4px rgba(113, 63, 18, 0.15);
@@ -297,7 +349,7 @@
     .dimi-bike-wheel-b { right: 8px; }
 
     .dimi-speed {
-      top: 54px;
+      top: 56px;
       width: 18px;
       height: 3px;
       background: rgba(202, 138, 4, 0.5);
@@ -311,35 +363,39 @@
 
     .dimi-sprite[data-mode="run"],
     .dimi-sprite[data-mode="search"] {
-      animation: dimi-lean 700ms ease-in-out infinite alternate;
+      animation: dimi-lean calc(var(--dimi-speed) * 1.35) ease-in-out infinite alternate;
     }
 
     .dimi-sprite[data-mode="run"] .dimi-speed,
     .dimi-sprite[data-mode="search"] .dimi-speed {
       opacity: 1;
-      animation: dimi-speed 600ms linear infinite;
+      animation: dimi-speed calc(var(--dimi-speed) * 1.15) linear infinite;
     }
 
     .dimi-sprite[data-mode="run"] .dimi-arm-a,
-    .dimi-sprite[data-mode="search"] .dimi-arm-a { animation: dimi-arm-left 520ms steps(2) infinite; }
+    .dimi-sprite[data-mode="search"] .dimi-arm-a { animation: dimi-arm-left var(--dimi-speed) steps(2) infinite; }
 
     .dimi-sprite[data-mode="run"] .dimi-arm-b,
-    .dimi-sprite[data-mode="search"] .dimi-arm-b { animation: dimi-arm-right 520ms steps(2) infinite; }
+    .dimi-sprite[data-mode="search"] .dimi-arm-b { animation: dimi-arm-right var(--dimi-speed) steps(2) infinite; }
 
     .dimi-sprite[data-mode="run"] .dimi-leg-a,
-    .dimi-sprite[data-mode="search"] .dimi-leg-a { animation: dimi-leg-left 520ms steps(2) infinite; }
+    .dimi-sprite[data-mode="search"] .dimi-leg-a { animation: dimi-leg-left var(--dimi-speed) steps(2) infinite; }
 
     .dimi-sprite[data-mode="run"] .dimi-leg-b,
-    .dimi-sprite[data-mode="search"] .dimi-leg-b { animation: dimi-leg-right 520ms steps(2) infinite; }
+    .dimi-sprite[data-mode="search"] .dimi-leg-b { animation: dimi-leg-right var(--dimi-speed) steps(2) infinite; }
 
     .dimi-sprite[data-mode="bike"] .dimi-bike-wheel { opacity: 1; }
-    .dimi-sprite[data-mode="bike"] .dimi-leg { top: 64px; height: 7px; }
+    .dimi-sprite[data-mode="bike"] .dimi-leg { top: 68px; height: 7px; }
+    .dimi-sprite[data-mode="bike"] .dimi-sock,
+    .dimi-sprite[data-mode="bike"] .dimi-shoe { opacity: 0; }
     .dimi-sprite[data-mode="bike"] .dimi-shadow { opacity: 0; }
-    .dimi-sprite[data-mode="bike"] .dimi-bike-wheel { animation: dimi-spin 620ms linear infinite; }
+    .dimi-sprite[data-mode="bike"] .dimi-bike-wheel { animation: dimi-spin calc(var(--dimi-speed) * 1.2) linear infinite; }
 
     .dimi-sprite[data-mode="swim"] .dimi-body,
+    .dimi-sprite[data-mode="swim"] .dimi-collar,
     .dimi-sprite[data-mode="swim"] .dimi-suit-stripe,
     .dimi-sprite[data-mode="swim"] .dimi-leg,
+    .dimi-sprite[data-mode="swim"] .dimi-sock,
     .dimi-sprite[data-mode="swim"] .dimi-shoe { opacity: 0; }
 
     .dimi-sprite[data-mode="swim"] .dimi-face,
@@ -350,7 +406,7 @@
     .dimi-sprite[data-mode="swim"] .dimi-goggle-strap,
     .dimi-sprite[data-mode="swim"] .dimi-goggle,
     .dimi-sprite[data-mode="swim"] .dimi-goggle-glint,
-    .dimi-sprite[data-mode="swim"] .dimi-mouth { transform: translateY(14px); }
+    .dimi-sprite[data-mode="swim"] .dimi-mouth { transform: translateY(16px); }
 
     .dimi-sprite[data-mode="search"] .dimi-goggle-glint { background: rgba(250, 204, 21, 0.8); }
     .dimi-sprite[data-mode="happy"] .dimi-mouth { width: 12px; height: 7px; border-radius: 0 0 14px 14px; }
@@ -378,5 +434,47 @@
       }
     }
   </style>
+</head>
+<body>
+  <h1 style="padding: 40px;">Dimi preview — sporty variant</h1>
+  <p style="padding: 0 40px;">The mascot should appear in the bottom-right corner.</p>
+
+  <div class="dimi-search" data-dimi-search>
+    <button class="dimi-launcher" type="button" aria-expanded="false" aria-controls="dimi-panel">
+      <span class="dimi-sprite" data-mode="run" aria-hidden="true">
+        <span class="dimi-shadow"></span>
+        <span class="dimi-speed dimi-speed-a"></span>
+        <span class="dimi-speed dimi-speed-b"></span>
+        <span class="dimi-bike-wheel dimi-bike-wheel-a"></span>
+        <span class="dimi-bike-wheel dimi-bike-wheel-b"></span>
+        <span class="dimi-shoe dimi-shoe-a"></span>
+        <span class="dimi-shoe dimi-shoe-b"></span>
+        <span class="dimi-sock dimi-sock-a"></span>
+        <span class="dimi-sock dimi-sock-b"></span>
+        <span class="dimi-leg dimi-leg-a"></span>
+        <span class="dimi-leg dimi-leg-b"></span>
+        <span class="dimi-arm dimi-arm-a"></span>
+        <span class="dimi-arm dimi-arm-b"></span>
+        <span class="dimi-body"></span>
+        <span class="dimi-collar"></span>
+        <span class="dimi-suit-stripe"></span>
+        <span class="dimi-face"></span>
+        <span class="dimi-ear dimi-ear-a"></span>
+        <span class="dimi-ear dimi-ear-b"></span>
+        <span class="dimi-helmet"></span>
+        <span class="dimi-helmet-stripe"></span>
+        <span class="dimi-helmet-shine"></span>
+        <span class="dimi-goggle-strap"></span>
+        <span class="dimi-goggle dimi-goggle-a"></span>
+        <span class="dimi-goggle dimi-goggle-b"></span>
+        <span class="dimi-goggle-glint dimi-goggle-glint-a"></span>
+        <span class="dimi-goggle-glint dimi-goggle-glint-b"></span>
+        <span class="dimi-mouth"></span>
+        <span class="dimi-gel"></span>
+        <span class="dimi-bottle"></span>
+      </span>
+      <span class="sr-only">Открыть поиск Dimi</span>
+    </button>
+  </div>
 </body>
 </html>
