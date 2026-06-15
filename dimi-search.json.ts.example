@@ -1,0 +1,52 @@
+export const prerender = false;
+
+// Пример поискового API для Dimi.
+// Замените логику ниже на запросы к своей CMS / базе данных.
+
+interface SearchItem {
+	type: "post" | "event";
+	title: string;
+	description: string;
+	categoryLabel: string;
+	date: string;
+	url: string;
+}
+
+function normalize(value: unknown) {
+	return String(value ?? "")
+		.toLowerCase()
+		.replace(/ё/g, "е")
+		.trim();
+}
+
+function json(data: unknown, init?: ResponseInit) {
+	return new Response(JSON.stringify(data), {
+		...init,
+		headers: {
+			"Content-Type": "application/json; charset=utf-8",
+			"Cache-Control": "private, max-age=60",
+			...(init?.headers ?? {}),
+		},
+	});
+}
+
+export async function GET({ url }: { url: URL }) {
+	const query = normalize(url.searchParams.get("q"));
+	const scope = url.searchParams.get("scope") || "all";
+
+	if (query.length < 2) {
+		return json({ items: [] });
+	}
+
+	const tokens = query.split(/\s+/).filter((token) => token.length > 1);
+
+	// Здесь должна быть ваша реализация:
+	// 1. Получить записи из CMS / БД.
+	// 2. Отфильтровать по tokens.
+	// 3. Отсортировать по релевантности.
+	// 4. Вернуть не более 8 результатов.
+
+	const stubItems: SearchItem[] = [];
+
+	return json({ items: stubItems });
+}

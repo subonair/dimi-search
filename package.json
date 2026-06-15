@@ -1,0 +1,23 @@
+{
+  "name": "dimi-search",
+  "version": "1.0.0",
+  "description": "Dimi — animated mascot search widget for Astro sites",
+  "type": "module",
+  "main": "DimiSearch.astro",
+  "files": [
+    "DimiSearch.astro",
+    "dimi-search.json.ts.example"
+  ],
+  "keywords": [
+    "astro",
+    "search",
+    "widget",
+    "mascot",
+    "component"
+  ],
+  "author": "Dmitry Inozemtsev",
+  "license": "MIT",
+  "peerDependencies": {
+    "astro": "^4.0.0 || ^5.0.0"
+  }
+}
