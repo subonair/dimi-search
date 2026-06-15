@@ -8,8 +8,12 @@
 			<span class="dimi-bike-wheel dimi-bike-wheel-b"></span>
 			<span class="dimi-body"></span>
 			<span class="dimi-face"></span>
+			<span class="dimi-ear dimi-ear-a"></span>
+			<span class="dimi-ear dimi-ear-b"></span>
 			<span class="dimi-eye dimi-eye-a"></span>
 			<span class="dimi-eye dimi-eye-b"></span>
+			<span class="dimi-pupil dimi-pupil-a"></span>
+			<span class="dimi-pupil dimi-pupil-b"></span>
 			<span class="dimi-cheek dimi-cheek-a"></span>
 			<span class="dimi-cheek dimi-cheek-b"></span>
 			<span class="dimi-mouth"></span>
@@ -18,7 +22,9 @@
 			<span class="dimi-leg dimi-leg-a"></span>
 			<span class="dimi-leg dimi-leg-b"></span>
 			<span class="dimi-helmet"></span>
+			<span class="dimi-helmet-stripe"></span>
 			<span class="dimi-lens"></span>
+			<span class="dimi-lens-glint"></span>
 		</span>
 		<span class="sr-only">Открыть поиск Dimi</span>
 	</button>
@@ -267,19 +273,17 @@
 		height: 76px;
 		display: grid;
 		place-items: center;
-		border: 1px solid var(--color-border, #e5e7eb);
-		border-radius: 24px;
-		background: var(--color-bg, #ffffff);
-		box-shadow: 0 14px 34px rgb(15 23 42 / 14%);
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
 		cursor: pointer;
-		transition:
-			transform 160ms ease,
-			box-shadow 160ms ease;
+		transition: transform 160ms ease;
 	}
 
 	.dimi-launcher:hover {
 		transform: translateY(-2px);
-		box-shadow: 0 18px 42px rgb(15 23 42 / 18%);
+		box-shadow: none;
 	}
 
 	.dimi-panel {
@@ -433,11 +437,12 @@
 		color: var(--color-muted, #6b7280);
 	}
 
+	/* === Dimi mascot sprite === */
+	/* === Dimi mascot sprite === */
 	.dimi-sprite {
 		position: relative;
-		width: 52px;
-		height: 58px;
-		image-rendering: pixelated;
+		width: 54px;
+		height: 60px;
 	}
 
 	.dimi-sprite span {
@@ -447,173 +452,274 @@
 	}
 
 	.dimi-shadow {
-		left: 8px;
-		bottom: 0;
-		width: 36px;
-		height: 6px;
+		left: 7px;
+		bottom: 1px;
+		width: 40px;
+		height: 7px;
 		border-radius: 999px;
-		background: rgb(17 24 39 / 12%);
+		background: rgb(17 24 39 / 14%);
+		filter: blur(1px);
 	}
 
 	.dimi-body {
 		left: 16px;
-		top: 27px;
-		width: 20px;
-		height: 22px;
+		top: 30px;
+		width: 22px;
+		height: 24px;
 		border: 3px solid #2f2520;
-		border-radius: 7px 7px 5px 5px;
+		border-radius: 9px 9px 7px 7px;
 		background: #ffe0ad;
+		z-index: 2;
 	}
 
 	.dimi-face {
-		left: 8px;
-		top: 9px;
-		width: 36px;
-		height: 30px;
+		left: 7px;
+		top: 10px;
+		width: 40px;
+		height: 34px;
 		border: 3px solid #2f2520;
-		border-radius: 10px;
+		border-radius: 15px;
 		background: #ffd89c;
+		z-index: 5;
+		box-shadow: inset 0 -2px 0 rgb(47 37 32 / 8%);
+	}
+
+	.dimi-ear {
+		top: 15px;
+		width: 9px;
+		height: 12px;
+		border: 3px solid #2f2520;
+		border-radius: 50%;
+		background: #ffd89c;
+		z-index: 4;
+	}
+
+	.dimi-ear-a {
+		left: 4px;
+		transform: rotate(-15deg);
+	}
+
+	.dimi-ear-b {
+		right: 4px;
+		transform: rotate(15deg);
 	}
 
 	.dimi-eye {
-		top: 22px;
-		width: 5px;
-		height: 4px;
-		background: #2f2520;
+		top: 21px;
+		width: 9px;
+		height: 10px;
+		border-radius: 50%;
+		background: #ffffff;
+		z-index: 6;
+		box-shadow:
+			inset 0 0 0 2px #2f2520,
+			0 1px 0 rgb(47 37 32 / 10%);
 	}
 
 	.dimi-eye-a {
-		left: 19px;
+		left: 15px;
 	}
 
 	.dimi-eye-b {
-		left: 31px;
+		left: 30px;
+	}
+
+	.dimi-pupil {
+		top: 24px;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: #2f2520;
+		z-index: 7;
+		transition: transform 160ms ease;
+	}
+
+	.dimi-pupil-a {
+		left: 17px;
+	}
+
+	.dimi-pupil-b {
+		left: 32px;
+	}
+
+	.dimi-eye-glint {
+		top: 22px;
+		width: 3px;
+		height: 3px;
+		border-radius: 50%;
+		background: #ffffff;
+		z-index: 8;
+	}
+
+	.dimi-eye-glint-a {
+		left: 17px;
+	}
+
+	.dimi-eye-glint-b {
+		left: 32px;
 	}
 
 	.dimi-cheek {
-		top: 28px;
-		width: 7px;
-		height: 4px;
+		top: 29px;
+		width: 8px;
+		height: 5px;
 		border-radius: 999px;
-		background: #ff8f7b;
+		background: rgb(255 143 123 / 70%);
+		z-index: 6;
 	}
 
 	.dimi-cheek-a {
-		left: 12px;
+		left: 11px;
 	}
 
 	.dimi-cheek-b {
-		right: 8px;
+		right: 11px;
 	}
 
 	.dimi-mouth {
-		left: 25px;
-		top: 30px;
-		width: 6px;
-		height: 2px;
-		background: #7c2d12;
+		left: 24px;
+		top: 32px;
+		width: 7px;
+		height: 3px;
+		border: 2px solid #7c2d12;
+		border-top: 0;
+		border-radius: 0 0 10px 10px;
+		background: transparent;
+		z-index: 6;
+		transition: height 160ms ease, border-radius 160ms ease;
 	}
 
 	.dimi-arm {
-		top: 31px;
-		width: 8px;
+		top: 35px;
+		width: 9px;
 		height: 15px;
 		border: 3px solid #2f2520;
 		border-top: 0;
-		border-radius: 0 0 6px 6px;
+		border-radius: 0 0 7px 7px;
 		background: #ffd89c;
 		transform-origin: top center;
+		z-index: 3;
 	}
 
 	.dimi-arm-a {
-		left: 8px;
+		left: 6px;
 	}
 
 	.dimi-arm-b {
-		right: 8px;
+		right: 6px;
 	}
 
 	.dimi-leg {
-		top: 45px;
-		width: 8px;
-		height: 10px;
+		top: 50px;
+		width: 9px;
+		height: 11px;
 		border: 3px solid #2f2520;
 		border-top: 0;
-		border-radius: 0 0 4px 4px;
+		border-radius: 0 0 5px 5px;
 		background: #ffd89c;
 		transform-origin: top center;
+		z-index: 3;
 	}
 
 	.dimi-leg-a {
-		left: 18px;
+		left: 17px;
 	}
 
 	.dimi-leg-b {
-		right: 18px;
+		right: 17px;
 	}
 
 	.dimi-helmet {
-		left: 7px;
+		left: 5px;
 		top: 5px;
-		width: 38px;
-		height: 15px;
+		width: 44px;
+		height: 20px;
 		border: 3px solid #2f2520;
 		border-bottom: 0;
-		border-radius: 11px 11px 0 0;
+		border-radius: 18px 18px 0 0;
 		background: #62c7c8;
+		z-index: 8;
+		box-shadow: inset 0 4px 0 rgb(255 255 255 / 22%);
+	}
+
+	.dimi-helmet-stripe {
+		left: 6px;
+		top: 14px;
+		width: 42px;
+		height: 4px;
+		border-radius: 2px;
+		background: #4a9fa0;
+		z-index: 9;
 	}
 
 	.dimi-lens {
-		left: 30px;
-		top: 8px;
-		width: 12px;
-		height: 8px;
+		left: 31px;
+		top: 12px;
+		width: 14px;
+		height: 10px;
 		border: 2px solid #2f2520;
 		border-radius: 999px;
-		background: #dbeafe;
+		background: linear-gradient(135deg, #dbeafe 60%, #93c5fd 100%);
 		opacity: 0;
+		z-index: 10;
+		transition: opacity 160ms ease, transform 160ms ease;
+	}
+
+	.dimi-lens-glint {
+		left: 34px;
+		top: 14px;
+		width: 4px;
+		height: 3px;
+		border-radius: 999px;
+		background: #ffffff;
+		opacity: 0;
+		z-index: 11;
+		transition: opacity 160ms ease;
 	}
 
 	.dimi-bike-wheel {
 		bottom: 1px;
-		width: 17px;
-		height: 17px;
+		width: 19px;
+		height: 19px;
 		border: 3px solid #2f2520;
 		border-radius: 999px;
 		background: #ffffff;
 		opacity: 0;
+		z-index: 1;
 	}
 
 	.dimi-bike-wheel-a {
-		left: 5px;
+		left: 4px;
 	}
 
 	.dimi-bike-wheel-b {
-		right: 5px;
+		right: 4px;
 	}
 
 	.dimi-wave {
 		left: 5px;
-		height: 6px;
+		height: 7px;
 		border: 2px solid #38bdf8;
 		border-top: 0;
 		border-left: 0;
 		border-right: 0;
 		border-radius: 999px;
 		opacity: 0;
+		z-index: 1;
 	}
 
 	.dimi-wave-a {
 		bottom: 5px;
-		width: 42px;
+		width: 44px;
 	}
 
 	.dimi-wave-b {
-		bottom: 10px;
-		width: 30px;
-		left: 12px;
+		bottom: 11px;
+		width: 32px;
+		left: 13px;
 	}
 
+	/* === Mascot modes === */
 	.dimi-sprite[data-mode="run"],
 	.dimi-sprite[data-mode="search"],
 	.dimi-sprite[data-mode="happy"] {
@@ -641,13 +747,14 @@
 	}
 
 	.dimi-sprite[data-mode="bike"] .dimi-bike-wheel,
-	.dimi-sprite[data-mode="bike"] .dimi-lens {
+	.dimi-sprite[data-mode="bike"] .dimi-lens,
+	.dimi-sprite[data-mode="bike"] .dimi-lens-glint {
 		opacity: 1;
 	}
 
 	.dimi-sprite[data-mode="bike"] .dimi-leg {
-		top: 39px;
-		height: 8px;
+		top: 43px;
+		height: 7px;
 	}
 
 	.dimi-sprite[data-mode="bike"] .dimi-shadow {
@@ -670,23 +777,41 @@
 
 	.dimi-sprite[data-mode="swim"] .dimi-face,
 	.dimi-sprite[data-mode="swim"] .dimi-helmet,
+	.dimi-sprite[data-mode="swim"] .dimi-helmet-stripe,
+	.dimi-sprite[data-mode="swim"] .dimi-ear,
 	.dimi-sprite[data-mode="swim"] .dimi-eye,
+	.dimi-sprite[data-mode="swim"] .dimi-pupil,
+	.dimi-sprite[data-mode="swim"] .dimi-eye-glint,
 	.dimi-sprite[data-mode="swim"] .dimi-cheek,
 	.dimi-sprite[data-mode="swim"] .dimi-mouth {
-		transform: translateY(8px);
+		transform: translateY(10px);
 	}
 
-	.dimi-sprite[data-mode="search"] .dimi-lens {
+	.dimi-sprite[data-mode="search"] .dimi-lens,
+	.dimi-sprite[data-mode="search"] .dimi-lens-glint {
 		opacity: 1;
-		transform: translate(2px, -1px) scale(1.25);
+		transform: translate(2px, -1px) scale(1.2);
 	}
 
 	.dimi-sprite[data-mode="happy"] .dimi-mouth {
-		width: 8px;
-		height: 4px;
-		border-radius: 0 0 999px 999px;
+		width: 9px;
+		height: 6px;
+		border-radius: 0 0 12px 12px;
 	}
 
+	.dimi-sprite[data-mode="happy"] .dimi-pupil {
+		transform: translateY(-1px);
+	}
+
+	.dimi-launcher:hover .dimi-pupil-a {
+		transform: translate(1px, -1px);
+	}
+
+	.dimi-launcher:hover .dimi-pupil-b {
+		transform: translate(-1px, -1px);
+	}
+
+	/* === Animations === */
 	@keyframes dimi-bob {
 		50% {
 			transform: translateY(-3px);
@@ -695,25 +820,25 @@
 
 	@keyframes dimi-arm-left {
 		50% {
-			transform: rotate(22deg);
+			transform: rotate(26deg);
 		}
 	}
 
 	@keyframes dimi-arm-right {
 		50% {
-			transform: rotate(-22deg);
+			transform: rotate(-26deg);
 		}
 	}
 
 	@keyframes dimi-leg-left {
 		50% {
-			transform: rotate(-20deg);
+			transform: rotate(-22deg);
 		}
 	}
 
 	@keyframes dimi-leg-right {
 		50% {
-			transform: rotate(20deg);
+			transform: rotate(22deg);
 		}
 	}
 
@@ -725,7 +850,7 @@
 
 	@keyframes dimi-wave {
 		50% {
-			transform: translateX(4px);
+			transform: translateX(5px);
 		}
 	}
 
@@ -750,6 +875,7 @@
 		.dimi-sprite,
 		.dimi-sprite span {
 			animation: none !important;
+			transition: none !important;
 		}
 	}
 </style>
