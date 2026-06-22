@@ -718,29 +718,41 @@
 	.dimi-sprite[data-mode="run"] .dimi-leg-b,
 	.dimi-sprite[data-mode="search"] .dimi-leg-b { animation: dimi-leg-right 520ms steps(2) infinite; }
 
+	/* === Bike mode: visible body + spinning wheels + pedaling legs === */
 	.dimi-sprite[data-mode="bike"] .dimi-bike-wheel { opacity: 1; }
-	.dimi-sprite[data-mode="bike"] .dimi-leg { top: 68px; height: 7px; }
-	.dimi-sprite[data-mode="bike"] .dimi-sock,
-	.dimi-sprite[data-mode="bike"] .dimi-shoe { opacity: 0; }
-	.dimi-sprite[data-mode="bike"] .dimi-shadow { opacity: 0; }
-	.dimi-sprite[data-mode="bike"] .dimi-bike-wheel { animation: dimi-spin 620ms linear infinite; }
+	.dimi-sprite[data-mode="bike"] .dimi-shadow { width: 56px; left: 12px; }
+	.dimi-sprite[data-mode="bike"] .dimi-bike-wheel { animation: dimi-spin calc(var(--dimi-speed) * 1.2) linear infinite; }
+	.dimi-sprite[data-mode="bike"] .dimi-body { top: 50px; height: 24px; width: 28px; left: 26px; }
+	.dimi-sprite[data-mode="bike"] .dimi-leg { top: 72px; height: 10px; width: 8px; }
+	.dimi-sprite[data-mode="bike"] .dimi-sock { display: none; }
+	.dimi-sprite[data-mode="bike"] .dimi-shoe { display: none; }
+	.dimi-sprite[data-mode="bike"] .dimi-arm-a { animation: dimi-arm-left var(--dimi-speed) steps(2) infinite; }
+	.dimi-sprite[data-mode="bike"] .dimi-arm-b { animation: dimi-arm-right var(--dimi-speed) steps(2) infinite; }
+	.dimi-sprite[data-mode="bike"] .dimi-leg-a {
+		animation: dimi-pedal-left var(--dimi-speed) ease-in-out infinite;
+	}
+	.dimi-sprite[data-mode="bike"] .dimi-leg-b {
+		animation: dimi-pedal-right var(--dimi-speed) ease-in-out infinite;
+	}
+	.dimi-sprite[data-mode="bike"] .dimi-speed { opacity: 0.5; }
+	.dimi-sprite[data-mode="bike"] .dimi-face { top: 10px; }
 
-	.dimi-sprite[data-mode="swim"] .dimi-body,
-	.dimi-sprite[data-mode="swim"] .dimi-collar,
-	.dimi-sprite[data-mode="swim"] .dimi-suit-stripe,
-	.dimi-sprite[data-mode="swim"] .dimi-leg,
-	.dimi-sprite[data-mode="swim"] .dimi-sock,
-	.dimi-sprite[data-mode="swim"] .dimi-shoe { opacity: 0; }
+	/* === Swim mode: full body visible, arms stroke === */
+	.dimi-sprite[data-mode="swim"] .dimi-shadow { opacity: 0.3; }
 
-	.dimi-sprite[data-mode="swim"] .dimi-face,
-	.dimi-sprite[data-mode="swim"] .dimi-helmet,
-	.dimi-sprite[data-mode="swim"] .dimi-helmet-stripe,
-	.dimi-sprite[data-mode="swim"] .dimi-helmet-shine,
-	.dimi-sprite[data-mode="swim"] .dimi-ear,
-	.dimi-sprite[data-mode="swim"] .dimi-goggle-strap,
-	.dimi-sprite[data-mode="swim"] .dimi-goggle,
-	.dimi-sprite[data-mode="swim"] .dimi-goggle-glint,
-	.dimi-sprite[data-mode="swim"] .dimi-mouth { transform: translateY(16px); }
+	.dimi-sprite[data-mode="swim"] .dimi-body {
+		background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+	}
+	.dimi-sprite[data-mode="swim"] .dimi-collar { background: linear-gradient(180deg, #0c4a6e 0%, #075985 100%); }
+	.dimi-sprite[data-mode="swim"] .dimi-suit-stripe { background: rgba(255,255,255,0.5); }
+
+	.dimi-sprite[data-mode="swim"] .dimi-arm-a { animation: dimi-stroke-left 700ms ease-in-out infinite; }
+	.dimi-sprite[data-mode="swim"] .dimi-arm-b { animation: dimi-stroke-right 700ms ease-in-out infinite; }
+	.dimi-sprite[data-mode="swim"] .dimi-leg-a { animation: dimi-kick-left 800ms ease-in-out infinite; }
+	.dimi-sprite[data-mode="swim"] .dimi-leg-b { animation: dimi-kick-right 800ms ease-in-out infinite; }
+	.dimi-sprite[data-mode="swim"] .dimi-goggle-glint-a,
+	.dimi-sprite[data-mode="swim"] .dimi-goggle-glint-b { background: rgba(56, 189, 248, 0.7); }
+	.dimi-sprite[data-mode="swim"] .dimi-face { transform: translateY(2px); }
 
 	.dimi-sprite[data-mode="search"] .dimi-goggle-glint { background: rgba(250, 204, 21, 0.8); }
 	.dimi-sprite[data-mode="happy"] .dimi-mouth { width: 12px; height: 7px; border-radius: 0 0 14px 14px; }
@@ -758,6 +770,34 @@
 	  0% { transform: translateX(0); opacity: 0; }
 	  30% { opacity: 1; }
 	  100% { transform: translateX(-12px); opacity: 0; }
+	}
+
+	/* Bike pedaling */
+	@keyframes dimi-pedal-left {
+		0%, 100% { transform: rotate(-20deg); }
+		50% { transform: rotate(20deg); }
+	}
+	@keyframes dimi-pedal-right {
+		0%, 100% { transform: rotate(20deg); }
+		50% { transform: rotate(-20deg); }
+	}
+
+	/* Swim strokes */
+	@keyframes dimi-stroke-left {
+		0%, 100% { transform: rotate(-10deg) translateY(0); }
+		50% { transform: rotate(35deg) translateY(-6px); }
+	}
+	@keyframes dimi-stroke-right {
+		0%, 100% { transform: rotate(10deg) translateY(0); }
+		50% { transform: rotate(-35deg) translateY(-6px); }
+	}
+	@keyframes dimi-kick-left {
+		0%, 100% { transform: rotate(6deg); }
+		50% { transform: rotate(-6deg); }
+	}
+	@keyframes dimi-kick-right {
+		0%, 100% { transform: rotate(-6deg); }
+		50% { transform: rotate(6deg); }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
